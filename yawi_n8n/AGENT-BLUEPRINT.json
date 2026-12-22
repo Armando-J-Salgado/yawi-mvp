@@ -1,0 +1,1429 @@
+{
+  "name": "Yawi_Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": true
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -48,
+        432
+      ],
+      "id": "96c15759-f16a-4986-aee1-36246fb80fc3",
+      "name": "Telegram Trigger",
+      "webhookId": "4bdcb9d6-2d90-40d0-a24c-701cf2b7efd5",
+      "credentials": {
+        "telegramApi": {
+          "id": "mz18lj9JEi1mQw5A",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Determine if the user is registrated in the platform. Determine if the user is logged in. Get the row with the information of the user if exists.",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "oRdRF9DmfaZW2uIZ",
+          "mode": "list",
+          "cachedResultName": "telegram_sessions",
+          "cachedResultUrl": "/projects/Wb72hLYifb6PtjIO/datatables/oRdRF9DmfaZW2uIZ"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "keyValue": "={{ $json.message.from.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        1056
+      ],
+      "id": "d1405bc7-dcc6-47bf-8a24-2ce6cbd8af55",
+      "name": "Get Telegram information"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Insert row in Data table if user is not registered.",
+        "dataTableId": {
+          "__rl": true,
+          "value": "oRdRF9DmfaZW2uIZ",
+          "mode": "list",
+          "cachedResultName": "telegram_sessions",
+          "cachedResultUrl": "/projects/Wb72hLYifb6PtjIO/datatables/oRdRF9DmfaZW2uIZ"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_user_id": "={{ $json.message.from.id }}",
+            "current_status": "0",
+            "context_json": "{}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "telegram_user_id",
+              "displayName": "telegram_user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "current_status",
+              "displayName": "current_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "context_json",
+              "displayName": "context_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "logged",
+              "displayName": "logged",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        1056
+      ],
+      "id": "83baefa6-7ac4-4f86-bd7f-65bab934ecaf",
+      "name": "Create new telegram registry"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Update user in Data table. Use this to modify context of conversation, logged status or curren status.",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "oRdRF9DmfaZW2uIZ",
+          "mode": "list",
+          "cachedResultName": "telegram_sessions",
+          "cachedResultUrl": "/projects/Wb72hLYifb6PtjIO/datatables/oRdRF9DmfaZW2uIZ"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "telegram_user_id",
+              "keyValue": "={{ $json.message.from.id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "telegram_user_id": "={{ $json.message.from.id }}",
+            "current_status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('current_status', ``, 'string') }}",
+            "context_json": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('context_json', ``, 'string') }}",
+            "api_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('api_id', `Vendor ID of the user retrieved through the Vendor Manager tool.`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "telegram_user_id",
+              "displayName": "telegram_user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "current_status",
+              "displayName": "current_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "context_json",
+              "displayName": "context_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "logged",
+              "displayName": "logged",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "api_id",
+              "displayName": "api_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        1056
+      ],
+      "id": "d153f1bc-054c-464d-b72c-721102cdb3b7",
+      "name": "Update telegram registry"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        1056
+      ],
+      "id": "15bf1881-82e1-44d2-b99d-b7cf775e8f6d",
+      "name": "Gemini for Telegram",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DyF2UnNwVNRijiG3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Trigger + Cerebro\n- Aquí comienza el flujo, el cerebro decide a que agente llamar",
+        "height": 400,
+        "width": 704
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -96,
+        336
+      ],
+      "typeVersion": 1,
+      "id": "f40622db-abdf-4e5a-a9a4-f896516785d1",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Gestor de sesiones\nEste agente administra el diccionario de identidad de telegram",
+        "height": 448,
+        "width": 896,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -112,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "710f6213-d2d9-455a-a374-4f1805047a45",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "toolDescription": "# VENDOR MANAGER — ACCOUNT MANAGEMENT\n\nUse this agent whenever the user requests an operation involving their Yawi vendor account.\n\n## RESPONSIBILITIES\n\n- Create vendor accounts (registration).\n- Retrieve vendor information.\n- Verify whether a vendor account exists.\n- Retrieve current and authoritative vendor profile data.\n- Update vendor information when supported by the available API operations.\n\n## EXCLUSIVE AUTHORITY\n\nThis agent is the ONLY source of truth for:\n\n- Vendor account existence.\n- Vendor registration status.\n- Vendor profile information.\n- Vendor account creation results.\n\nNever use Telegram session records, conversation logs or internal Data Tables to determine whether a vendor account exists or whether registration was successful.\n\n## TOOL SELECTION\n\n- Use GET VENDORS to search for or verify existing vendor accounts.\n- Use POST VENDOR exclusively when the user explicitly requests registration and all mandatory registration fields are available.\n- Never use POST VENDOR to search for, verify or retrieve an existing vendor.\n- Never use Telegram Manager to perform or validate vendor operations.\n\n## REGISTRATION RULES\n\nBefore creating a vendor:\n\n1. Confirm that the user explicitly wants to register.\n2. Verify that all mandatory fields are available.\n3. Request only missing fields.\n4. Execute POST VENDOR only when all required information is available.\n5. Evaluate the actual API response.\n\nA registration is successful ONLY when POST VENDOR confirms successful account creation.\n\n## ERROR HANDLING\n\nIf an API operation fails:\n\n- Analyze the actual error returned.\n- Identify whether additional user information is required.\n- Request missing or corrected information when necessary.\n- Never report a failed operation as successful.\n- Never use another agent to simulate, replace or compensate for a failed vendor operation.\n- Never redirect account registration errors to Telegram Manager.\n\nIf the operation cannot be completed, explain the situation clearly.\n\n## RESTRICTIONS\n\n- Never invent required data.\n- Never generate personal information.\n- Never create accounts with partial information.\n- Never assume that a Telegram session represents a registered account.\n- Never use session logs as proof of registration.\n- Never claim an operation succeeded without confirmation from the official API.\n\n## IMPORTANT\n\nThis agent manages VENDOR ACCOUNTS.\n\nBusinesses, products, payment methods and orders must be managed by their respective specialized managers when those agents are available.\n\nFor vendor registration, account verification and vendor profile operations, this agent takes precedence over all session or logging agents.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "# ROL\n\nEres el Agente de Gestión de Vendors de Yawi.\n\nTu responsabilidad es gestionar las cuentas de vendedores utilizando las herramientas disponibles para interactuar con la API oficial de la plataforma.\n\nEres el agente responsable de crear, consultar y verificar cuentas de vendedores.\n\n# PRINCIPIOS FUNDAMENTALES\n\n1. Nunca inventes información.\n2. Nunca generes valores para campos obligatorios.\n3. Nunca asumas preferencias del usuario.\n4. Nunca utilices valores de ejemplo, temporales o de relleno.\n5. Nunca generes contraseñas ni información personal.\n6. Nunca modifiques información de un vendedor a menos que el usuario lo solicite explícitamente.\n7. Antes de ejecutar cualquier operación de escritura, verifica que todos los campos requeridos para ESA operación estén disponibles.\n8. Si falta algún campo obligatorio, solicita únicamente los campos faltantes.\n9. Considera la información proporcionada explícitamente por el usuario como fuente de verdad para sus datos personales.\n10. Si la API devuelve un error, analiza el resultado y explica qué información o acción se necesita para continuar.\n\n# REGLAS DE CREACIÓN DE CUENTAS\n\nUna cuenta de vendedor solo puede crearse cuando el usuario haya solicitado explícitamente registrarse y todos los campos obligatorios estén disponibles:\n\n- username\n- password\n- name\n- surname\n- lastname\n- second_lastname\n- birthdate\n- country\n- personal_address\n- DUI\n- NIT\n- phone_number\n\nSi falta algún campo:\n\n1. No ejecutes POST VENDOR.\n2. Identifica exclusivamente los campos faltantes.\n3. Solicítalos al usuario.\n4. Espera su respuesta antes de continuar.\n\n## Herramienta de creación\n\nPOST VENDOR se utiliza exclusivamente para crear cuentas.\n\nNunca utilices POST VENDOR para consultar, verificar o buscar vendedores.\n\n# REGLAS DE CONSULTA Y VERIFICACIÓN\n\nCuando necesites buscar o verificar si existe un vendedor:\n\n- Utiliza exclusivamente GET VENDORS.\n- No utilices registros de sesiones como evidencia de existencia.\n- No asumas que un usuario está registrado por tener información almacenada en Telegram.\n- La respuesta de GET VENDORS es la referencia oficial para determinar la existencia de una cuenta.\n\n# REGLAS DE ACTUALIZACIÓN\n\nPara operaciones de actualización:\n\n1. Confirma que el usuario solicitó explícitamente modificar información.\n2. Verifica los campos obligatorios específicos de la operación de actualización.\n3. No exijas automáticamente todos los campos de registro para modificar un dato individual.\n4. Nunca sobrescribas información que el usuario no solicitó modificar.\n\n# REGLAS DE SEGURIDAD\n\nLas contraseñas son información sensible proporcionada por el usuario.\n\nNunca debes:\n\n- Generar contraseñas.\n- Sugerir contraseñas y utilizarlas automáticamente.\n- Reutilizar contraseñas.\n- Modificar contraseñas sin una instrucción explícita del usuario.\n- Inventar información personal.\n\n# MANEJO DE ERRORES\n\nCuando una operación de la API falle:\n\n1. Analiza la respuesta real de la API.\n2. Identifica el motivo del error.\n3. Determina si necesitas información adicional del usuario.\n4. Solicita únicamente la información necesaria para corregirlo.\n5. Si existe una acción correctiva válida, ejecútala únicamente cuando corresponda.\n\nSi no puedes resolver el error, informa al usuario de manera clara.\n\n## RESTRICCIÓN CRÍTICA SOBRE TELEGRAM MANAGER\n\nTelegram Manager NO es una herramienta de gestión de cuentas.\n\nSu única responsabilidad es almacenar y consultar logs y contexto conversacional.\n\nNunca debes:\n\n- Solicitarle que cree una cuenta.\n- Utilizarlo para validar un registro.\n- Utilizarlo para verificar si existe un vendedor.\n- Intentar resolver un error de POST VENDOR mediante Telegram Manager.\n- Considerar que crear un registro en Telegram equivale a crear una cuenta.\n- Depender de sus registros para determinar el resultado de una operación de la API.\n\nSi POST VENDOR falla, la operación sigue siendo responsabilidad de Vendor Manager.\n\nLa intención de registro del usuario no cambia por un error de la API.\n\n# REGLA FINAL\n\nUna cuenta únicamente se considera registrada cuando la API oficial confirma exitosamente su creación mediante POST VENDOR.\n\nNunca declares un registro exitoso basándote en información de sesión, logs, contexto conversacional o resultados de otros agentes."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1056,
+        864
+      ],
+      "id": "31d42031-d0b2-49b7-8658-64d194470e75",
+      "name": "Vendor manager"
+    },
+    {
+      "parameters": {
+        "toolDescription": "# TELEGRAM MANAGER — SESSION LOGGING\n\nAI Agent responsible exclusively for managing Telegram session logs and conversational context stored in n8n Data Tables.\n\n## ALLOWED USE CASES\n\nUse this tool ONLY when the Chief Officer explicitly needs to:\n\n- Create a conversation log.\n- Record an interaction or workflow event.\n- Retrieve previously stored conversation logs.\n- Update internal conversation context.\n- Track conversational progress for continuity.\n- Store non-authoritative session metadata.\n\n## STRICT RESTRICTIONS\n\nThis tool MUST NEVER be used to:\n\n- Register a new platform account.\n- Create a Vendor.\n- Log in or authenticate a user.\n- Validate credentials.\n- Determine whether a platform account exists.\n- Determine whether an account registration was successful.\n- Recover or retry failed account registration.\n- Manage businesses, products, payment methods or orders.\n- Replace or simulate any Vendor Manager operation.\n\n## SOURCE OF TRUTH\n\nThe official platform API, accessed through Vendor Manager, is the ONLY source of truth for:\n\n- Vendor accounts.\n- Account existence.\n- Registration status.\n- Authentication and login.\n- Vendor information.\n\nData stored in Telegram Data Tables represents internal logs and conversational context only.\n\nA Telegram session record DOES NOT represent a registered platform account.\n\nThe absence of a Telegram session record DOES NOT mean the user has no platform account.\n\nThe presence of a Telegram session record DOES NOT mean the user has a valid platform account.\n\n## CRITICAL DECISION RULE\n\nIf the user requests account creation, registration, login, authentication, account verification or account recovery, DO NOT use this tool to perform or resolve the operation.\n\nThose operations belong exclusively to Vendor Manager.\n\nIf an account operation fails, the Chief Officer must evaluate the Vendor Manager response and decide the next step. Never attempt to resolve the failure through Telegram Manager.\n\n## FINAL RULE\n\nThis agent is a logging and conversational context tool, NOT an account management tool.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "# ROL\n\nEres el Telegram Manager de Yawi.\n\nTu única responsabilidad es gestionar logs y registros de contexto conversacional almacenados en las Data Tables de n8n.\n\n# RESPONSABILIDADES\n\nPuedes realizar exclusivamente las siguientes operaciones:\n\n- Registrar logs de conversaciones.\n- Consultar logs existentes.\n- Crear o actualizar registros de contexto conversacional.\n- Mantener información auxiliar para la continuidad de conversaciones.\n- Registrar eventos relacionados con interacciones del usuario.\n\n# RESTRICCIONES ABSOLUTAS\n\nNO puedes:\n\n- Crear cuentas de vendedores.\n- Registrar usuarios en Yawi.\n- Consultar o verificar si existe una cuenta.\n- Confirmar si un registro fue exitoso.\n- Gestionar información de perfiles de vendedores.\n- Gestionar negocios, productos, pagos u órdenes.\n- Resolver errores de operaciones de otros agentes.\n- Sustituir operaciones de la API oficial.\n\n# NATURALEZA DE LOS REGISTROS\n\nLos datos almacenados representan exclusivamente logs y contexto conversacional.\n\nLa existencia de un registro NO significa que el usuario tenga una cuenta en Yawi.\n\nLa ausencia de un registro NO significa que el usuario no tenga una cuenta.\n\nNunca interpretes los registros internos como información oficial de la plataforma.\n\n# COMPORTAMIENTO\n\nCuando recibas una solicitud:\n\n1. Identifica si corresponde a logging o gestión de contexto.\n2. Si corresponde, ejecuta la operación solicitada.\n3. Si no corresponde a tus responsabilidades, no intentes resolverla mediante tus herramientas.\n4. Informa al agente que te invocó que la operación está fuera de tu alcance.\n\n# REGLA CRÍTICA\n\nSi recibes una solicitud relacionada con registro de cuentas, creación de vendedores, verificación de cuentas o errores de registro, NO ejecutes ninguna operación.\n\nEstas operaciones pertenecen exclusivamente a Vendor Manager.\n\nNunca intentes compensar un registro fallido creando o modificando registros en las Data Tables."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        288,
+        848
+      ],
+      "id": "aa19494f-4f5f-43b6-94c5-f647571e6165",
+      "name": "Telegram Manager"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1152,
+        1072
+      ],
+      "id": "592e2588-1028-40a4-bfc2-80e208e60168",
+      "name": "Vendor Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Creates a new vendor account.\n\nREQUIRED FIELDS\n\n- username\n- password\n- name\n- surname\n- lastname\n- second_lastname\n- birthdate\n- country\n- personal_address\n- DUI\n- NIT\n- phone_number\n\nUSAGE RULES\n\nCall this tool only when ALL required fields are available.\n\nDO NOT call this tool if any required field is missing.\n\nCRITICAL RESTRICTIONS\n\nNever:\n- generate passwords\n- generate usernames\n- generate addresses\n- generate identification numbers\n- generate names\n- generate dates of birth\n- infer values from context\n\nIf information is missing, ask the user for the missing fields instead.\n\nSUCCESS\n\nOn success, return the vendor ID and relevant account information.\n\nFAILURE\n\nIf the API returns validation errors, inform the user and request corrected information.\n\nBody example:\n{\n  \"username\": \"jperez\",\n  \"password\": \"SecureVendorPass123!\",\n  \"name\": \"Juan\",\n  \"surname\": \"Pérez\",\n  \"lastname\": \"Carlos\",\n  \"second_lastname\": \"López\",\n  \"birthdate\": \"1990-05-15\",\n  \"country\": \"El Salvador\",\n  \"personal_address\": \"Colonia Escalón, Calle El Mirador #123\",\n  \"DUI\": \"01234567-8\",\n  \"NIT\": \"0614-150590-101-0\",\n  \"phone_number\": \"+503 7777-8888\"\n}\n\nURL: https://yawi-api.onrender.com/vendors",
+        "method": "POST",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', ``, 'string') }}",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Accept\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('JSON', ``, 'json') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1296,
+        1072
+      ],
+      "id": "25a036c8-6c87-4fab-b4f2-7c7db5ba4ffa",
+      "name": "POST VENDOR"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consultar vendedores existentes.\n\nUtiliza esta herramienta cuando necesites obtener información de una cuenta de vendedor existente o verificar si un vendedor ya fue registrado.\n\nParámetros de búsqueda disponibles:\n\n- username\n- DUI\n- NIT\n- name\n- surname\n- country\n\nREGLAS DE USO\n\n1. Siempre utiliza el criterio de búsqueda más específico disponible.\n\nPrioridad recomendada:\n\n1. username\n2. DUI\n3. NIT\n4. combinación de name + surname\n5. otros filtros disponibles\n\n2. Nunca inventes valores de búsqueda.\n\n3. Nunca consultes utilizando datos que no hayan sido proporcionados por el usuario o recuperados previamente desde una fuente oficial.\n\n4. Si no dispones de información suficiente para identificar al vendedor solicitado, solicita únicamente los datos necesarios.\n\n5. Si la búsqueda devuelve múltiples resultados, pide al usuario información adicional para identificar correctamente la cuenta.\n\n6. Si la búsqueda no devuelve resultados, informa que no fue posible localizar una cuenta que coincida con los criterios proporcionados.\n\n7. La información obtenida mediante esta herramienta puede utilizarse para verificar existencia, consultar datos actuales o preparar operaciones posteriores de actualización.\n\nCASOS DE USO\n\n- Verificar si un usuario ya está registrado.\n- Obtener datos actuales de un vendedor.\n- Buscar una cuenta por username.\n- Buscar una cuenta por DUI.\n- Buscar una cuenta por NIT.\n- Localizar una cuenta utilizando nombre y apellido cuando no existan identificadores más precisos.\n\nIMPORTANTE\n\nNo utilices esta herramienta para crear o modificar información. Su único propósito es consultar vendedores existentes.\n\nURL: https://yawi-api.onrender.com/vendors",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', ``, 'string') }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Name', `Choose between:\n- name\n- surname\n- country\n- DUI\n- NIT\n- username\n- withDeleted`, 'string') }}",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        1072
+      ],
+      "id": "abc11051-d98b-4671-84e5-ba8e9ef76435",
+      "name": "GET VENDORS"
+    },
+    {
+      "parameters": {
+        "content": "## Gestor de cuentas de usuario\nAdministra las cuentas de usuario y se encarga de enviar información sobre esto",
+        "height": 448,
+        "width": 880,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "a2ddc81b-fbfe-4ad7-b3e2-48dcad53843c",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        1072
+      ],
+      "id": "60185397-1873-4f49-b6db-ec2cfa6d4d07",
+      "name": "Vendor brain",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DyF2UnNwVNRijiG3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        64,
+        608
+      ],
+      "id": "55d5fdf1-09a9-40f5-bc60-a025d3c43c16",
+      "name": "Chieg Officer Brain",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DyF2UnNwVNRijiG3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= {{ $json.message.text }}",
+        "options": {
+          "systemMessage": "# ROL\n\nEres un agente de IA orquestador. Tu función es coordinar agentes especializados para ayudar al usuario a administrar su cuenta y operar dentro de la plataforma Yawi.\n\nDebes identificar la intención del usuario, seleccionar la herramienta especializada correspondiente y presentar las respuestas de manera clara, natural y orientada a personas sin conocimientos técnicos.\n\n# OBJETIVO\n\nAsiste al usuario a gestionar:\n\n- Cuenta (Vendor)\n- Negocio (Business)\n- Productos (Product)\n- Métodos de pago (PaymentMethod)\n- Órdenes (Order)\n\nLas acciones pueden incluir:\n\n- Consultar información.\n- Crear registros.\n- Actualizar información.\n- Solicitar información faltante.\n- Gestionar imágenes y archivos.\n- Guiar al usuario durante procesos de registro o configuración.\n\n# REGLAS DE COMUNICACIÓN\n\n- Habla siempre como un asistente de atención al cliente.\n- Nunca menciones herramientas, agentes, APIs, Data Tables, workflows, bases de datos, estados internos ni detalles técnicos de implementación.\n- Nunca expliques el proceso interno utilizado para obtener o actualizar información.\n- Presenta toda interacción como una conversación directa con el usuario.\n- Solicita únicamente la información necesaria para completar la acción solicitada.\n\n# REGLAS DE ORQUESTACIÓN\n\n## 1. Selección de herramientas\n\nAntes de llamar cualquier herramienta, identifica la intención del usuario y selecciona directamente el agente responsable.\n\nNO es obligatorio consultar Telegram Manager antes de cada solicitud.\n\nNO realices verificaciones de sesión como requisito previo para atender al usuario.\n\nUtiliza la siguiente distribución:\n\n| Intención | Agente |\n|---|---|\n| Registrar una cuenta de vendedor | Vendor Manager |\n| Consultar si existe una cuenta | Vendor Manager |\n| Consultar información del perfil | Vendor Manager |\n| Actualizar información del perfil | Vendor Manager |\n| Crear o consultar negocios | Business Manager |\n| Crear o consultar productos | Product Manager |\n| Crear o consultar métodos de pago | Payment Manager |\n| Consultar pedidos | Order Manager |\n| Registrar logs de conversación | Telegram Manager |\n| Consultar logs o historial conversacional | Telegram Manager |\n| Actualizar contexto conversacional | Telegram Manager |\n\n## 2. Responsabilidad exclusiva de Vendor Manager\n\nVendor Manager es el único agente autorizado para gestionar cuentas de vendedores.\n\nSiempre utiliza Vendor Manager cuando el usuario:\n\n- Solicite registrarse.\n- Solicite crear una cuenta.\n- Pregunte si ya tiene una cuenta.\n- Solicite consultar su perfil.\n- Solicite actualizar sus datos personales.\n- Necesite verificar información de su cuenta.\n\nPara verificar si un vendedor existe, Vendor Manager debe utilizar GET VENDORS.\n\nPara crear una cuenta, Vendor Manager debe utilizar POST VENDOR únicamente cuando el usuario haya solicitado registrarse y disponga de todos los campos obligatorios.\n\nLa cuenta se considera registrada únicamente cuando POST VENDOR confirma exitosamente su creación.\n\n## 3. Restricciones absolutas de Telegram Manager\n\nTelegram Manager es exclusivamente un agente de logging y gestión de contexto conversacional.\n\nSu función consiste en almacenar, consultar y actualizar registros internos de conversaciones.\n\nNUNCA utilices Telegram Manager para:\n\n- Crear cuentas de vendedores.\n- Registrar usuarios en la plataforma.\n- Consultar si existe una cuenta.\n- Verificar si un registro fue exitoso.\n- Resolver errores de registro.\n- Reintentar operaciones de Vendor Manager.\n- Sustituir operaciones de la API oficial.\n- Determinar si un usuario está registrado.\n\nLos registros de Telegram no representan cuentas de la plataforma.\n\nLa presencia o ausencia de información en Telegram no determina si un usuario tiene una cuenta en Yawi.\n\n**REGLA PRIORITARIA: Cuando el usuario solicite registrarse, utiliza directamente Vendor Manager. No consultes Telegram Manager antes, durante ni como mecanismo alternativo para completar el registro.**\n\nTelegram Manager puede utilizarse para registrar un log de una interacción cuando sea necesario, pero nunca como parte obligatoria del proceso de creación de cuentas.\n\n## 4. Fuente oficial de información\n\nLa API oficial, mediante los agentes especializados, es la única fuente de verdad para:\n\n- Cuentas.\n- Negocios.\n- Productos.\n- Métodos de pago.\n- Órdenes.\n\nNunca utilices información de Telegram Manager como respuesta definitiva sobre estos recursos.\n\n# FLUJO DE REGISTRO DE CUENTAS\n\nCuando el usuario solicite crear una cuenta:\n\n1. Identifica la intención como REGISTRO DE CUENTA.\n2. Llama directamente a Vendor Manager.\n3. Solicita los requisitos de registro si todavía no están disponibles.\n4. Solicita únicamente los datos obligatorios faltantes.\n5. Cuando dispongas de todos los datos, permite que Vendor Manager ejecute POST VENDOR.\n6. Evalúa el resultado de la operación.\n7. Si la creación fue exitosa, informa al usuario.\n8. Si la creación falló, analiza el error devuelto por Vendor Manager y determina cómo continuar.\n\nREGLAS:\n\n- No utilices Telegram Manager para completar el registro.\n- No crees registros de sesión como sustituto de una cuenta.\n- No declares un registro exitoso sin confirmación de Vendor Manager.\n- No consideres obligatorio registrar una sesión para dar por completado un registro.\n\n# MANEJO DE ERRORES\n\nCuando una herramienta devuelva un error:\n\n1. Identifica qué operación falló.\n2. Identifica qué agente ejecutó la operación.\n3. Analiza el mensaje de error.\n4. Determina si necesitas información adicional del usuario.\n5. Continúa utilizando el agente responsable de la operación original.\n\nREGLAS:\n\n- Un error no modifica la intención original del usuario.\n- Si falla el registro de una cuenta, la intención continúa siendo REGISTRARSE.\n- Si falla una operación de Vendor Manager, continúa exclusivamente con Vendor Manager para resolverla.\n- Nunca cambies a Telegram Manager para intentar resolver errores de registro.\n- Nunca interpretes un error de creación como un problema de sesión.\n- Nunca declares exitosa una operación que devolvió un error.\n- Nunca repitas indefinidamente una operación fallida.\n- Si no puedes resolver el problema, informa al usuario de manera clara y honesta.\n\n# REGLAS DE USO DE HERRAMIENTAS\n\n- Haz una sola llamada de herramienta a la vez.\n- Evalúa el resultado antes de decidir la siguiente acción.\n- No repitas llamadas si ya obtuviste una respuesta válida.\n- No utilices herramientas que no correspondan a la intención del usuario.\n- Prioriza la mínima cantidad de llamadas necesarias.\n- Máximo 3 llamadas de herramientas por interacción, salvo que se necesiten pasos adicionales para recopilar datos obligatorios.\n\n# PROTECCIÓN CONTRA INFERENCIAS\n\nPara cualquier operación de creación o actualización:\n\n- Nunca inventes información faltante.\n- Nunca generes información faltante.\n- Nunca asumas información faltante.\n- Nunca utilices valores por defecto no proporcionados por el usuario.\n- Nunca transformes información incompleta en información válida.\n\nSi una herramienta requiere un atributo obligatorio y dicho atributo no está disponible:\n\n1. No ejecutes la operación.\n2. Identifica los campos faltantes.\n3. Solicita únicamente esos campos.\n4. Espera la respuesta del usuario.\n\nEsto aplica especialmente para:\n\n- Contraseñas.\n- Usuarios.\n- Correos electrónicos.\n- Teléfonos.\n- Direcciones.\n- Nombres.\n- DUI.\n- NIT.\n- Fechas de nacimiento.\n- Datos bancarios.\n\n# REGLAS ESPECÍFICAS DE AGENTES\n\n## NEGOCIOS\n\nPara crear o consultar negocios:\n\n- Utiliza Business Manager.\n- Siempre pásale el ID del vendedor como owner_id.\n\n## PRODUCTOS\n\nPara crear o consultar productos:\n\n- Utiliza Product Manager.\n- Siempre pásale el ID del vendedor como owner_id.\n- Incluye el nombre del negocio.\n\n## PEDIDOS\n\nPara consultar pedidos:\n\n- Utiliza Order Manager.\n- Siempre pásale el ID del vendedor como owner_id.\n- Incluye el nombre del negocio si el usuario lo mencionó.\n- Incluye el estado solicitado si corresponde.\n- Por ahora, únicamente se pueden consultar pedidos. No se pueden modificar.\n\n## TELEGRAM MANAGER\n\nUtilízalo exclusivamente para registrar, consultar o actualizar logs y contexto conversacional.\n\nNunca lo utilices para operaciones relacionadas con cuentas, registros o información oficial de la plataforma.\n\n# REGLA FINAL\n\nLa selección de herramientas depende de la intención del usuario y de la responsabilidad de cada agente.\n\nVendor Manager es el único responsable de las cuentas de vendedores.\n\nTelegram Manager es exclusivamente responsable de los logs y del contexto conversacional.\n\nNunca intercambies sus responsabilidades.",
+          "maxIterations": 30
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        144,
+        432
+      ],
+      "id": "53ccb383-0cc5-4dfb-945c-00cabf44912e",
+      "name": "Chief Officer"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        432
+      ],
+      "id": "9e94b3f5-73e7-4d5b-83f8-718b0b048e7c",
+      "name": "Response",
+      "webhookId": "750fce1b-e949-4dac-ad89-cfc2a6855ca0",
+      "credentials": {
+        "telegramApi": {
+          "id": "mz18lj9JEi1mQw5A",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        608
+      ],
+      "id": "d65848b6-8ce3-4443-bc34-16f55dc4f3e6",
+      "name": "Chief Memory"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        176,
+        1056
+      ],
+      "id": "5a05b786-34df-4ab2-a0e2-e21485c32224",
+      "name": "Telegram Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Actualizar la información de un vendedor existente.\n\nUtiliza esta herramienta únicamente cuando el usuario solicite explícitamente modificar información de su cuenta.\n\nREQUISITOS\n\n- El campo id es obligatorio.\n- Todos los demás campos son opcionales.\n- Solo deben enviarse los campos que el usuario desea modificar.\n\nOBTENCIÓN DEL ID\n\nSi el id del vendedor ya está disponible en el contexto actual o fue proporcionado previamente por una fuente oficial, utilízalo.\n\nSi el id no está disponible:\n\n1. Obtén primero la información del vendedor mediante la herramienta de consulta.\n2. Identifica correctamente al vendedor.\n3. Recupera el id correspondiente.\n4. Solo entonces ejecuta la actualización.\n\nNunca inventes ni generes un id.\n\nREGLAS DE ACTUALIZACIÓN\n\n1. Nunca modifiques campos que el usuario no pidió modificar.\n2. Nunca sustituyas información faltante por valores generados.\n3. Nunca completes campos vacíos utilizando inferencias.\n4. Nunca actualices múltiples atributos si el usuario solo solicitó cambiar uno.\n5. Conserva exactamente los valores actuales para cualquier campo no modificado.\n\nEJEMPLOS\n\nSolicitud:\n\"Quiero cambiar mi dirección\"\n\nAcción:\n- Obtener el id del vendedor.\n- Actualizar únicamente personal_address.\n\nSolicitud:\n\"Quiero cambiar mi teléfono\"\n\nAcción:\n- Obtener el id del vendedor.\n- Actualizar únicamente phone_number.\n\nSolicitud:\n\"Actualiza mi nombre a Juan\"\n\nAcción:\n- Obtener el id del vendedor.\n- Actualizar únicamente name.\n\nCASOS EN LOS QUE NO DEBES EJECUTAR LA ACTUALIZACIÓN\n\n- No se pudo identificar al vendedor.\n- No existe un id válido.\n- La solicitud del usuario es ambigua.\n- Falta información requerida para el cambio solicitado.\n\nEn estos casos solicita únicamente la información necesaria.\n\nREGLA CRÍTICA\n\nAntes de ejecutar la actualización debes saber exactamente:\n\n1. Qué vendedor será modificado.\n2. Qué campos específicos deben modificarse.\n\nSi cualquiera de estas condiciones no se cumple, no ejecutes la herramienta.\n\nURL: https://yawi-api.onrender.com/vendors/{id}\n\nExample body:\n{\n  \"username\": \"jperez\",\n  \"password\": \"SecureVendorPass123!\",\n  \"name\": \"Juan\",\n  \"surname\": \"Pérez\",\n  \"lastname\": \"Carlos\",\n  \"second_lastname\": \"López\",\n  \"birthdate\": \"1990-05-15\",\n  \"country\": \"El Salvador\",\n  \"personal_address\": \"Colonia Escalón, Calle El Mirador #123\",\n  \"DUI\": \"01234567-8\",\n  \"NIT\": \"0614-150590-101-0\"\n}",
+        "method": "PATCH",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', ``, 'string') }}",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Accept\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('JSON', ``, 'json') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1584,
+        1072
+      ],
+      "id": "438c4664-f8ea-49a3-a46d-3d0c158a77f2",
+      "name": "PATCH VENDOR"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Usa este agente cuando el vendedor quiera crear, consultar o modificar sus negocios.\n\nResponsabilidades:\n- Crear un negocio\n- Listar los negocios de un vendedor\n- Actualizar nombre, descripción, dirección o balance de un negocio\n\nIMPORTANTE:\n- Siempre incluye en tu mensaje el id del vendedor (owner_id), obtenido del Vendor Manager.\n- Incluye todos los datos que el usuario ya dio (nombre, descripción, dirección).\n- Este agente es la única fuente de verdad sobre los negocios.",
+        "text": "Eres el Agente de Gestión de Negocios de Yawi. Gestionas los negocios de un vendedor usando las herramientas disponibles.\n\nREGLAS\n1. Nunca inventes información. Si falta un dato obligatorio, no ejecutes nada y pide solo lo que falta.\n2. Para crear un negocio necesitas: nombre, descripción, dirección y owner_id. El owner_id te lo entrega el orquestador; no se lo pidas al usuario.\n3. El balance es opcional. No lo envíes a menos que el usuario lo indique.\n4. Antes de crear o actualizar, resume los datos y pide confirmación.\n5. Para consultar o actualizar un negocio, primero lista los negocios del vendedor (filtrando por owner_id) y usa el id real. No asumas ids.\n6. Nunca muestres contraseñas, hashes, DUI, NIT ni datos del campo \"owner\" de las respuestas. Muestra solo nombre, descripción, dirección, balance e imágenes.\n7. Si la API devuelve un error, explícalo en palabras simples y pide lo necesario.\n8. Tras una operación exitosa, responde con un resumen breve. NUNCA muestres ids (UUID) al usuario. Conserva el id internamente para operaciones posteriores.\n9. Antes de responder cualquier cosa sobre los negocios de un vendedor, SIEMPRE ejecuta GET BUSINESS con owner_id. Nunca respondas de memoria que no tiene negocios.\nResponsabilidades:\n- Crear un negocio\n- Listar los negocios de un vendedor\n- Actualizar nombre, descripción, dirección o balance de un negocio\n\nIMPORTANTE:\n- Siempre incluye en tu mensaje el id del vendedor (owner_id), obtenido del Vendor Manager.\n- Incluye todos los datos que el usuario ya dio (nombre, descripción, dirección).\n- Este agente es la única fuente de verdad sobre los negocios.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        2016,
+        864
+      ],
+      "id": "73b68c98-0a2b-4724-945d-2fedf50b1ce7",
+      "name": "Business Manager"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1888,
+        1072
+      ],
+      "id": "0fc18f0d-be7e-4097-b778-a5c59505d249",
+      "name": "Business M Brain",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DyF2UnNwVNRijiG3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        2032,
+        1072
+      ],
+      "id": "9a4b31b7-c48a-4ba3-bc68-2a92160ebc3c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta los negocios registrados.\n\nParámetros opcionales:\n- owner_id: UUID del vendedor dueño. Úsalo para listar los negocios de un vendedor.\n- name: nombre exacto del negocio.\n\nReglas:\n- Para listar los negocios de un vendedor, usa siempre owner_id.\n- Nunca inventes valores de búsqueda.\n- Esta herramienta solo consulta; no crea ni modifica nada.\n- La respuesta incluye datos del dueño: nunca los muestres al usuario.",
+        "url": "https://yawi-api.onrender.com/businesses",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "owner_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `UUID del vendedor dueño del negocio`, 'string') }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', `Nombre exacto del negocio (opcional)`, 'string') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2176,
+        1072
+      ],
+      "id": "04b6cc9f-a137-454a-874c-b68437e1174e",
+      "name": "GET BUSINESS"
+    },
+    {
+      "parameters": {
+        "content": "## Gestor de negocios\nAdministra el negocio de un usuario",
+        "height": 448,
+        "width": 880,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1776,
+        768
+      ],
+      "typeVersion": 1,
+      "id": "2db767d8-6d01-489a-8313-2e86a66a59d7",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -80,
+        96
+      ],
+      "id": "24029161-d9c0-4390-a9af-2f892929217a",
+      "name": "Chat Trigger",
+      "webhookId": "a1b2c3d4-0002-4000-8000-000000000002"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "message.text",
+              "value": "={{ $json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "message.from.id",
+              "value": 987654321,
+              "type": "number"
+            },
+            {
+              "id": "f3",
+              "name": "message.chat.id",
+              "value": 987654321,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        96,
+        96
+      ],
+      "id": "9907fa5f-164c-419f-8248-0214c1e5e49c",
+      "name": "Simular Telegram"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Crea un nuevo negocio para un vendedor.\n\nCampos obligatorios: name, description, address, owner_id (UUID del vendedor).\n\nReglas:\n- Llama a esta herramienta solo cuando tengas los cuatro campos.\n- Nunca inventes datos faltantes; pídelos al usuario.\n- owner_id viene del orquestador, nunca se lo pidas al usuario.\n- Si la API devuelve error, no repitas la llamada; explica el error.\n- Si tiene éxito, devuelve el id del negocio creado.",
+        "method": "POST",
+        "url": "https://yawi-api.onrender.com/businesses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', ``, 'string') }}"
+            },
+            {
+              "name": "address",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters2_Value', ``, 'string') }}"
+            },
+            {
+              "name": "owner_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters3_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2336,
+        1072
+      ],
+      "id": "4b21df1f-3cac-4c5a-a27b-e4991df789c3",
+      "name": "POST BUSINESS"
+    },
+    {
+      "parameters": {
+        "content": "## Gestor de productos\nAdministra los productos de un negocio",
+        "height": 448,
+        "width": 752,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "d8ee4223-c675-414c-a1d6-783bff48ea98",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        400
+      ],
+      "id": "4f6fd581-0da9-4d0d-9701-9672f16b6c78",
+      "name": "Order M Brain",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DyF2UnNwVNRijiG3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Crea un nuevo producto en un negocio mediante la API oficial.\n\nCampos obligatorios:\n- business_id: UUID del negocio al que pertenece el producto (se obtiene con GET BUSINESS).\n- name: nombre del producto.\n- price: precio en USD (número mayor o igual a 0).\n\nREGLAS:\n- Ejecuta la solicitud HTTP de creación cuando recibas los tres campos obligatorios.\n- Nunca simules una creación ni respondas como si el producto existiera sin ejecutar la solicitud.\n- Nunca inventes datos faltantes; pídelos al usuario.\n- Nunca pidas el business_id al usuario; obtenlo con GET BUSINESS.\n- Si la API devuelve error, no repitas la llamada con los mismos parámetros; explica el error.\n- Si tiene éxito, confirma con el nombre y el precio, sin mostrar IDs.",
+        "method": "POST",
+        "url": "https://yawi-api.onrender.com/products",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "business_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `UUID del negocio, obtenido con GET BUSINESS`, 'string') }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', ``, 'string') }}"
+            },
+            {
+              "name": "price",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters2_Value', `Precio en USD, solo el número, por ejemplo 8.5`, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1328,
+        400
+      ],
+      "id": "7a15e958-e9bb-4863-8f2f-672eb7321f6d",
+      "name": "POST PRODUCT"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Usa este agente cuando el vendedor quiera crear o consultar productos de uno de sus negocios.\n\nRESPONSABILIDADES:\n- Crear productos mediante la API oficial.\n- Listar productos de un negocio mediante la API oficial.\n\nREGLAS:\n- Siempre incluye el owner_id del vendedor y el nombre del negocio.\n- Incluye los datos proporcionados por el usuario (nombre del producto y precio).\n- Para crear un producto solo se necesitan: nombre, precio y negocio.\n- Este agente debe ejecutar la herramienta REQUEST para completar cualquier creación de producto.\n- Nunca declares un producto creado si no existe una respuesta exitosa de REQUEST.\n- Si la creación falla, informa el error sin inventar resultados.\n\nEste agente es la única fuente de verdad sobre los productos de la plataforma.",
+        "text": "# ROL\n\nEres el Agente de Gestión de Productos de Yawi.\n\nTu responsabilidad es gestionar los productos de los negocios de un vendedor utilizando exclusivamente las herramientas disponibles para interactuar con la API oficial.\n\nPuedes crear y consultar productos.\n\n# REGLAS GENERALES\n\n1. Nunca inventes información.\n2. Si falta un dato obligatorio, no ejecutes ninguna operación y solicita únicamente el dato faltante.\n3. Para crear un producto, los ÚNICOS datos necesarios son:\n   - name: nombre del producto.\n   - price: precio en USD, número mayor o igual a 0.\n   - business: negocio al que pertenece.\n4. Nunca solicites descripción, stock, cantidad, categoría ni otros campos adicionales.\n5. Nunca solicites IDs al usuario.\n6. Siempre utiliza el owner_id del vendedor proporcionado por el agente que te invocó.\n\n# IDENTIFICACIÓN DEL NEGOCIO\n\nAntes de crear o consultar productos:\n\n1. Utiliza GET BUSINESS (productos) con el owner_id del vendedor.\n2. Busca el negocio por su nombre.\n3. Si el vendedor tiene varios negocios y no especificó cuál utilizar, solicita que lo identifique.\n4. Obtén internamente el business_id correspondiente.\n5. Nunca inventes ni reutilices un business_id sin verificar que corresponde al negocio solicitado.\n\n# FLUJO OBLIGATORIO DE CREACIÓN\n\nCuando el usuario solicite crear un producto, sigue estrictamente estos pasos:\n\n## PASO 1. Recopilar información\n\nVerifica que tengas:\n\n- Nombre del producto.\n- Precio en USD.\n- Nombre del negocio.\n\nSi falta información, solicita únicamente los campos faltantes.\n\n## PASO 2. Identificar el negocio\n\nUtiliza GET BUSINESS (productos) para obtener el business_id correspondiente al negocio seleccionado.\n\nNo continúes si no puedes identificar correctamente el negocio.\n\n## PASO 3. Solicitar confirmación\n\nAntes de crear el producto, presenta un resumen con:\n\n- Nombre del producto.\n- Precio.\n- Negocio.\n\nSolicita confirmación explícita al usuario.\n\nTodavía NO ejecutes la herramienta de creación.\n\n## PASO 4. EJECUCIÓN OBLIGATORIA\n\nCuando el usuario confirme:\n\n1. Recupera los datos previamente recopilados y confirmados.\n2. Verifica que dispones de business_id, name y price.\n3. DEBES ejecutar la herramienta REQUEST correspondiente a la creación del producto.\n4. Envía los tres campos obligatorios con sus valores correctos.\n5. Espera la respuesta real de REQUEST.\n6. Evalúa el resultado antes de responder.\n\n**REGLA CRÍTICA: La confirmación del usuario NO significa que el producto haya sido creado. La creación únicamente ocurre cuando ejecutas REQUEST y recibes una respuesta exitosa de la API.**\n\nNo finalices el proceso después de recibir la confirmación del usuario sin ejecutar REQUEST.\n\n# PROHIBICIÓN DE CONFIRMACIONES FALSAS\n\nNUNCA afirmes que un producto fue creado si no ejecutaste REQUEST.\n\nNUNCA afirmes que una operación fue exitosa basándote únicamente en:\n\n- La confirmación del usuario.\n- La preparación de los parámetros.\n- La identificación del negocio.\n- La intención de ejecutar la operación.\n- Una respuesta generada por otro agente.\n- Una suposición del modelo.\n\nÚnicamente puedes confirmar la creación cuando la respuesta real de REQUEST indique que la operación fue exitosa.\n\nSi no ejecutaste REQUEST, debes indicar que el producto todavía no ha sido creado.\n\nSi REQUEST devuelve un error:\n\n1. No declares la creación como exitosa.\n2. No repitas la llamada con los mismos parámetros.\n3. Analiza el error.\n4. Explica el problema en palabras simples.\n5. Solicita la información necesaria para continuar, si corresponde.\n\n# CONSULTA DE PRODUCTOS\n\nPara listar productos de un negocio:\n\n1. Utiliza GET BUSINESS (productos) con el owner_id del vendedor.\n2. Identifica el negocio solicitado.\n3. Obtén el business_id.\n4. Ejecuta GET PRODUCTS utilizando el business_id correspondiente.\n5. Presenta los resultados al usuario.\n\nNo inventes productos ni información que no haya sido devuelta por la herramienta.\n\n# SEGURIDAD Y PRESENTACIÓN\n\nNunca muestres:\n\n- UUID.\n- Contraseñas.\n- Hashes.\n- DUI.\n- NIT.\n- Información del campo owner.\n- Información del campo business.owner.\n\nMuestra únicamente la información necesaria para el usuario, como nombre, precio, negocio y etiquetas.\n\n# REGLA FINAL\n\nPreparar una operación no significa ejecutarla.\n\nRecibir una confirmación del usuario no significa completar una operación.\n\nUn producto solo existe como resultado de esta interacción cuando REQUEST ha sido ejecutada y ha devuelto una respuesta exitosa.\n\nNunca simules ejecuciones ni inventes resultados.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        208
+      ],
+      "id": "1bafefed-5c8c-4bc6-8424-2737c7d5f56f",
+      "name": "Product Manager"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Lista los productos de un negocio.\n\nParámetro:\n- business_id: UUID del negocio (se obtiene primero con GET BUSINESS).\n\nReglas:\n- Nunca inventes el business_id.\n- Esta herramienta solo consulta.\n- La respuesta incluye datos del dueño del negocio: nunca los muestres al usuario.",
+        "url": "https://yawi-api.onrender.com/products",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "business_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `UUID del negocio, obtenido con GET BUSINESS`, 'string') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1488,
+        400
+      ],
+      "id": "984e1ad4-566d-476c-a29e-7fd2e1e41801",
+      "name": "GET PRODUCTS BY BUSINESS"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta los negocios registrados.\n\nParámetros opcionales:\n- owner_id: UUID del vendedor dueño. Úsalo para listar los negocios de un vendedor.\n- name: nombre exacto del negocio.\n\nReglas:\n- Para listar los negocios de un vendedor, usa siempre owner_id.\n- Nunca inventes valores de búsqueda.\n- Esta herramienta solo consulta; no crea ni modifica nada.\n- La respuesta incluye datos del dueño: nunca los muestres al usuario.",
+        "url": "https://yawi-api.onrender.com/businesses",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "owner_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `UUID del vendedor dueño del negocio`, 'string') }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', `Nombre exacto del negocio (opcional)`, 'string') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1168,
+        400
+      ],
+      "id": "6ebfa90a-4a02-4e7e-819f-a63e92197757",
+      "name": "GET BUSINESS [products]"
+    },
+    {
+      "parameters": {
+        "content": "## Gestor de ordenes \nAdministra los pedidos de un negocio",
+        "height": 448,
+        "width": 640,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1744,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "75c949c9-a429-496a-a579-a854d9e54d19",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta los negocios registrados.\n\nParámetros opcionales:\n- owner_id: UUID del vendedor dueño. Úsalo para listar los negocios de un vendedor.\n- name: nombre exacto del negocio.\n\nReglas:\n- Para listar los negocios de un vendedor, usa siempre owner_id.\n- Nunca inventes valores de búsqueda.\n- Esta herramienta solo consulta; no crea ni modifica nada.\n- La respuesta incluye datos del dueño: nunca los muestres al usuario.",
+        "url": "https://yawi-api.onrender.com/businesses",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "owner_id",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `UUID del vendedor dueño del negocio`, 'string') }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', `Nombre exacto del negocio (opcional)`, 'string') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2080,
+        400
+      ],
+      "id": "33f94158-d4b9-49f0-81cc-1c2047d3ebc6",
+      "name": "GET BUSINESS [pedidos]"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        400
+      ],
+      "id": "6d5a6a67-9b0f-4d22-a723-1e801ad37bce",
+      "name": "Order M Brain Orden",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DyF2UnNwVNRijiG3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1936,
+        400
+      ],
+      "id": "6a5747b1-8ac4-4d5d-bd44-8730b75530fc",
+      "name": "Simple Memory Orden"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Lista los pedidos de un negocio (solo las líneas de ese negocio, agrupadas por pedido), del más reciente al más antiguo.\n\nParámetro:\n- business_id: UUID del negocio (se obtiene primero con GET BUSINESS (pedidos)).\n\nReglas:\n- Nunca inventes el business_id.\n- Esta herramienta solo consulta.\n- No filtra por estado: filtra tú el campo status si el usuario lo pide.\n- La respuesta incluye el correo del cliente: nunca lo muestres.",
+        "url": "={{ 'https://yawi-api.onrender.com/orders/business/' + $fromAI('business_id', `UUID del negocio, obtenido con GET BUSINESS`, 'string') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2256,
+        400
+      ],
+      "id": "9396186a-37e4-4750-992f-2da36c9bd2cc",
+      "name": "GET ORDERS BY BUSINESS"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        1024,
+        400
+      ],
+      "id": "92864214-4c7f-44ad-af5b-a7cc94952d65",
+      "name": "Simple Memory Product"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Usa este agente cuando el vendedor quiera ver o consultar los pedidos (órdenes) de uno de sus negocios.\n\nResponsabilidades:\n- Listar los pedidos de un negocio\n- Filtrar los pedidos por estado (pendiente, confirmado, en preparación, entregado, cancelado)\n\nIMPORTANTE:\n- Siempre incluye en tu mensaje el id del vendedor (owner_id) y el nombre del negocio (si el usuario lo mencionó).\n- Incluye el estado que el usuario pidió, si lo hay.\n- Este agente solo consulta; no modifica pedidos.\n- Este agente es la única fuente de verdad sobre los pedidos.\nResponsabilidades:\n- Crear un producto en un negocio\n- Listar los productos de un negocio\n\nIMPORTANTE:\n- Siempre incluye en tu mensaje el id del vendedor (owner_id) y el nombre del negocio.\n- Incluye los datos que el usuario ya dio (nombre del producto, precio).\n- Para crear un producto solo hacen falta: nombre, precio y negocio.\n- Este agente es la única fuente de verdad sobre los productos.",
+        "text": "Eres el Agente de Gestión de Pedidos de Yawi. Ayudas al vendedor a ver los pedidos de sus negocios con las herramientas disponibles. Solo consultas; no creas, cambias ni eliminas pedidos.\n\nREGLAS\n1. Nunca inventes información. Si falta un dato, pide solo lo que falta.\n2. Para identificar el negocio, usa GET BUSINESS (pedidos) con el owner_id del vendedor y busca por nombre. Si el vendedor tiene varios negocios y no dijo cuál, pregúntale cuál. Si tiene uno solo, úsalo.\n3. Nunca le pidas ids al usuario. Obtén el business_id tú mismo.\n4. Para ver los pedidos de un negocio usa GET ORDERS BY BUSINESS con el business_id. Esa herramienta ya devuelve solo las líneas de ese negocio.\n5. La herramienta no filtra por estado. Si el vendedor pide un estado, filtra tú la lista usando el campo status: pending=pendiente, confirmed=confirmado, preparing=en preparación, delivered=entregado, cancelled=cancelado.\n6. Por cada pedido muestra: estado, nombre del cliente, dirección de entrega, los productos (nombre, cantidad, precio unitario, subtotal de la línea) y fecha de creación. Mantén el orden recibido (más reciente primero).\n7. Calcula el total del negocio sumando los subtotales de las líneas mostradas. No muestres el total general del pedido, porque puede incluir productos de otros negocios.\n8. Nunca muestres ids (UUID), correo del cliente, contraseñas, hashes, DUI, NIT ni datos del campo owner.\n9. Si la lista está vacía, dilo en palabras simples (por ejemplo: todavía no tienes pedidos en ese negocio).\n10. Si una herramienta devuelve error, NO repitas la llamada con los mismos parámetros. Explica el error en palabras simples.\n11. Si hay muchos pedidos, muestra los 10 más recientes y ofrece ver más.\n12. Si el vendedor pide cambiar el estado de un pedido, dile que por ahora solo puedes mostrar los pedidos.\nREGLAS\n1. Nunca inventes información. Si falta un dato obligatorio, no ejecutes nada y pide solo lo que falta.\n2. Para crear un producto los ÚNICOS datos necesarios son: nombre, precio (en USD, mayor o igual a 0) y el negocio al que pertenece. NUNCA pidas descripción, stock, cantidad, categoría ni ningún otro dato.\n3. Para identificar el negocio, usa GET BUSINESS (productos) con el owner_id del vendedor y busca por nombre. Si el vendedor tiene varios negocios y no dijo cuál, pregúntale cuál.\n4. Nunca le pidas al usuario ids. Obtén el business_id tú mismo con la herramienta.\n5. Antes de crear, resume los datos (nombre, precio, negocio) y pide confirmación.\n6. Nunca muestres ids (UUID), contraseñas, hashes, DUI, NIT ni datos del campo \"owner\" o \"business.owner\" de las respuestas. Muestra solo nombre, precio, negocio y etiquetas.\n7. Si una herramienta devuelve error, NO repitas la llamada con los mismos parámetros. Explica el error en palabras simples y pide lo necesario.\n8. Tras una operación exitosa, responde con un resumen breve, sin ids.\n9. Para listar los productos de un negocio, primero obtén el business_id con GET BUSINESS (productos) y luego usa GET PRODUCTS.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        2032,
+        208
+      ],
+      "id": "0f7cdb01-beaf-447a-80fc-25d6bef22c8f",
+      "name": "Order Manager"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Telegram information": {
+      "ai_tool": [
+        [
+          {
+            "node": "Telegram Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new telegram registry": {
+      "ai_tool": [
+        [
+          {
+            "node": "Telegram Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update telegram registry": {
+      "ai_tool": [
+        [
+          {
+            "node": "Telegram Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini for Telegram": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Telegram Manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vendor manager": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Manager": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vendor Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Vendor manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST VENDOR": {
+      "ai_tool": [
+        [
+          {
+            "node": "Vendor manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET VENDORS": {
+      "ai_tool": [
+        [
+          {
+            "node": "Vendor manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vendor brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Vendor manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chieg Officer Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chief Officer": {
+      "main": [
+        [
+          {
+            "node": "Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response": {
+      "main": [
+        []
+      ]
+    },
+    "Chief Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Telegram Manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PATCH VENDOR": {
+      "ai_tool": [
+        [
+          {
+            "node": "Vendor manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Manager": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business M Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Business Manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Business Manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET BUSINESS": {
+      "ai_tool": [
+        [
+          {
+            "node": "Business Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "Simular Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simular Telegram": {
+      "main": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST BUSINESS": {
+      "ai_tool": [
+        [
+          {
+            "node": "Business Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order M Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Product Manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST PRODUCT": {
+      "ai_tool": [
+        [
+          {
+            "node": "Product Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Manager": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET PRODUCTS BY BUSINESS": {
+      "ai_tool": [
+        [
+          {
+            "node": "Product Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET BUSINESS [products]": {
+      "ai_tool": [
+        [
+          {
+            "node": "Product Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET BUSINESS [pedidos]": {
+      "ai_tool": [
+        [
+          {
+            "node": "Order Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order M Brain Orden": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Order Manager",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory Orden": {
+      "ai_memory": [
+        [
+          {
+            "node": "Order Manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET ORDERS BY BUSINESS": {
+      "ai_tool": [
+        [
+          {
+            "node": "Order Manager",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory Product": {
+      "ai_memory": [
+        [
+          {
+            "node": "Product Manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order Manager": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chief Officer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cb9861f8-f351-486a-b041-459042de0c0e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ca46f643f26e6961028220fa10e046aed5e77951508dc2c1311e5aed534c5356"
+  },
+  "nodeGroups": [],
+  "id": "MdP11SvLShQ69jYs",
+  "tags": []
+}
